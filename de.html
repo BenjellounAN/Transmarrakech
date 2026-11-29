@@ -525,10 +525,18 @@ html[dir="rtl"] .mx-logo{direction:ltr}
 /* =========================================================
    12. WhatsApp floating button
    ========================================================= */
-.wa{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:45;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2bd46e,#128c7e);color:#fff;box-shadow:0 18px 40px -12px rgba(37,211,102,.6);transition:transform .5s var(--spring)}
-.wa::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:rgba(37,211,102,.45);animation:mxWaPing 2.4s var(--ease) infinite}
-.wa:hover{transform:scale(1.08)}
-.wa svg{width:30px;height:30px;fill:currentColor;stroke:none}
+/* WhatsApp floating button: bottom-left with message */
+.wa-float{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:12px;padding:8px 20px 8px 8px;border-radius:999px;background:linear-gradient(135deg,#2bd46e,#128c7e);color:#fff;text-decoration:none;box-shadow:0 18px 40px -12px rgba(37,211,102,.6);transition:transform .5s var(--spring)}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:999px;background:rgba(37,211,102,.45);z-index:-1;animation:mxWaPing 2.4s var(--ease) infinite}
+.wa-float:hover{transform:scale(1.05)}
+.wa-float-ico{width:46px;height:46px;border-radius:50%;background:#fff;color:#128c7e;display:grid;place-items:center;flex:none}
+.wa-float-ico svg{width:26px;height:26px;fill:currentColor;stroke:none}
+.wa-float-txt{display:grid;line-height:1.15;text-align:start}
+.wa-float-txt small{font-size:.72rem;opacity:.92;font-weight:600}
+.wa-float-txt b{font-size:.98rem;font-weight:800}
+@media (max-width:640px){.wa-float-txt small{font-size:.66rem}.wa-float-txt b{font-size:.86rem}}
+a.tile{display:flex;cursor:pointer}
+a.tile:focus-visible{outline:2px solid var(--gold2);outline-offset:6px}
 @keyframes mxWaPing{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.8);opacity:0}}
 
 /* =========================================================
@@ -970,7 +978,7 @@ body.hdr-hidden #bk .steps{top:14px}
       <h1 class="split"><span class="ln">Flughafentransfer</span> <span class="ln"><em>Marrakesch</em> &amp; Privat-</span> <span class="ln">fahrer</span></h1>
       <p class="lead">Erleben Sie VIP-Komfort, Sicherheit und Pünktlichkeit mit BEN Transport, vom Flughafen Marrakesch-Menara zu Hotels, Riads und Reisezielen in ganz Marokko.</p>
       <div class="hero-cta">
-        <a class="mx-btn gold" href="#booking-form">Transfer jetzt buchen<svg class="i"><use href="#mx-arrow"/></svg></a>
+        <a class="mx-btn gold" href="https://wa.me/212709191563?text=Hallo%2C%20BENtransport%20Marrakesch.%0AIch%20m%C3%B6chte%20gern%20einen%20Transfer%20buchen%2C%20bitte." target="_blank" rel="noopener">Transfer jetzt buchen<svg class="i"><use href="#mx-arrow"/></svg></a>
         <a class="mx-btn ghost" href="#fleet">Fuhrpark entdecken</a>
       </div>
     </div>
@@ -1200,7 +1208,7 @@ body.hdr-hidden #bk .steps{top:14px}
     </div>
 
     <div class="bento">
-      <article class="tile spot rv">
+      <a class="tile spot rv" href="https://wa.me/212709191563?text=Hallo%2C%20BENtransport%20Marrakesch.%0AIch%20m%C3%B6chte%20gern%20den%20Abholservice%20am%20Flughafen%20Marrakesch%20buchen%2C%20bitte." target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
         <div class="art">
           <img class="art-plane" src="https://res.cloudinary.com/wdanrihl/image/upload/v1793046790/plane_image.png" alt="Abholung am Flughafen Marrakesch-Menara" loading="lazy">
           <img class="art-car" src="https://res.cloudinary.com/wdanrihl/image/upload/v1792266541/Vito_VAN.png" alt="Mercedes Vito mit Privatchauffeur in Marrakesch" loading="lazy">
@@ -1208,8 +1216,8 @@ body.hdr-hidden #bk .steps{top:14px}
         <span class="idx">i.</span>
         <h3>Abholung am Flughafen</h3>
         <p>Ein reibungsloser Empfang am Flughafen mit Luxusfahrzeugen und professionellen Fahrern, die vom ersten Moment an für Komfort sorgen.</p>
-      </article>
-      <article class="tile spot rv">
+      </a>
+      <a class="tile spot rv" href="https://wa.me/212709191563?text=Hallo%2C%20BENtransport%20Marrakesch.%0AIch%20m%C3%B6chte%20gern%20das%20Erlebnis%20Atlas-Gebirge%20buchen%2C%20bitte." target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
         <div class="art">
           <img class="art-plane" src="https://res.cloudinary.com/wdanrihl/image/upload/v1793046790/Mountain_image.png" alt="Transfer für eine Tour durch das Atlasgebirge" loading="lazy">
           <img class="art-car" src="https://res.cloudinary.com/wdanrihl/image/upload/v1793046790/prada_image.png" alt="Toyota Prado Luxus mit Chauffeur" loading="lazy">
@@ -1217,7 +1225,7 @@ body.hdr-hidden #bk .steps{top:14px}
         <span class="idx">ii.</span>
         <h3>Erlebnis Atlasgebirge</h3>
         <p>Genießen Sie eine private Reise durch das beeindruckende Atlasgebirge mit landschaftlich schönen Straßen, Panoramablicken und authentischen Berberdörfern, bequem begleitet von einem professionellen Fahrer.</p>
-      </article>
+      </a>
     </div>
   </div>
 </section>
@@ -1394,8 +1402,12 @@ body.hdr-hidden #bk .steps{top:14px}
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/212709191563?text=Hallo%2C%20BENtransport%20Marrakesch.%0AIch%20m%C3%B6chte%20gern%20einen%20Transfer%20buchen%2C%20bitte." target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben">
-  <svg><use href="#wa"/></svg>
+<a class="wa-float" href="https://wa.me/212709191563?text=Hallo%2C%20BENtransport%20Marrakesch.%0AIch%20m%C3%B6chte%20gern%20einen%20Transfer%20buchen%2C%20bitte." target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben">
+  <span class="wa-float-ico"><svg><use href="#wa"/></svg></span>
+  <span class="wa-float-txt">
+    <small>Einfache Buchung per WhatsApp</small>
+    <b>In 1 Minute buchen</b>
+  </span>
 </a>
 
 </div>
