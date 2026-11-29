@@ -525,10 +525,18 @@ html[dir="rtl"] .mx-logo{direction:ltr}
 /* =========================================================
    12. WhatsApp floating button
    ========================================================= */
-.wa{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:45;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2bd46e,#128c7e);color:#fff;box-shadow:0 18px 40px -12px rgba(37,211,102,.6);transition:transform .5s var(--spring)}
-.wa::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:rgba(37,211,102,.45);animation:mxWaPing 2.4s var(--ease) infinite}
-.wa:hover{transform:scale(1.08)}
-.wa svg{width:30px;height:30px;fill:currentColor;stroke:none}
+/* WhatsApp floating button: bottom-left with message */
+.wa-float{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:12px;padding:8px 20px 8px 8px;border-radius:999px;background:linear-gradient(135deg,#2bd46e,#128c7e);color:#fff;text-decoration:none;box-shadow:0 18px 40px -12px rgba(37,211,102,.6);transition:transform .5s var(--spring)}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:999px;background:rgba(37,211,102,.45);z-index:-1;animation:mxWaPing 2.4s var(--ease) infinite}
+.wa-float:hover{transform:scale(1.05)}
+.wa-float-ico{width:46px;height:46px;border-radius:50%;background:#fff;color:#128c7e;display:grid;place-items:center;flex:none}
+.wa-float-ico svg{width:26px;height:26px;fill:currentColor;stroke:none}
+.wa-float-txt{display:grid;line-height:1.15;text-align:start}
+.wa-float-txt small{font-size:.72rem;opacity:.92;font-weight:600}
+.wa-float-txt b{font-size:.98rem;font-weight:800}
+@media (max-width:640px){.wa-float-txt small{font-size:.66rem}.wa-float-txt b{font-size:.86rem}}
+a.tile{display:flex;cursor:pointer}
+a.tile:focus-visible{outline:2px solid var(--gold2);outline-offset:6px}
 @keyframes mxWaPing{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.8);opacity:0}}
 
 /* =========================================================
@@ -973,7 +981,7 @@ html[lang="ar"] .h2,html[lang="ar"] .hero h1,html[lang="ar"] .feature h2{line-he
       <h1 class="split"><span class="ln">نقل مطار مراكش</span> <span class="ln">وسائق <em>خاص</em></span></h1>
       <p class="lead">راحة VIP وأمان ودقة في المواعيد مع BEN Transport، من مطار مراكش منارة إلى الفنادق والرياضات والوجهات في كل أنحاء المغرب.</p>
       <div class="hero-cta">
-        <a class="mx-btn gold" href="#booking-form">احجز نقلك<svg class="i"><use href="#mx-arrow"/></svg></a>
+        <a class="mx-btn gold" href="https://wa.me/212709191563?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20BENtransport%20%D9%85%D8%B1%D8%A7%D9%83%D8%B4.%0A%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%86%D9%82%D9%84%D8%8C%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85." target="_blank" rel="noopener">احجز نقلك<svg class="i"><use href="#mx-arrow"/></svg></a>
         <a class="mx-btn ghost" href="#fleet">اكتشف الأسطول</a>
       </div>
     </div>
@@ -1203,7 +1211,7 @@ html[lang="ar"] .h2,html[lang="ar"] .hero h1,html[lang="ar"] .feature h2{line-he
     </div>
 
     <div class="bento">
-      <article class="tile spot rv">
+      <a class="tile spot rv" href="https://wa.me/212709191563?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20BENtransport%20%D9%85%D8%B1%D8%A7%D9%83%D8%B4.%0A%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%A8%D8%A7%D9%84%20%D9%85%D9%86%20%D9%85%D8%B7%D8%A7%D8%B1%20%D9%85%D8%B1%D8%A7%D9%83%D8%B4%D8%8C%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85." target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
         <div class="art">
           <img class="art-plane" src="https://res.cloudinary.com/wdanrihl/image/upload/v1793046790/plane_image.png" alt="استقبال من مطار مراكش منارة" loading="lazy">
           <img class="art-car" src="https://res.cloudinary.com/wdanrihl/image/upload/v1792266541/Vito_VAN.png" alt="مرسيدس فيتو مع سائق خاص في مراكش" loading="lazy">
@@ -1211,8 +1219,8 @@ html[lang="ar"] .h2,html[lang="ar"] .hero h1,html[lang="ar"] .feature h2{line-he
         <span class="idx">i.</span>
         <h3>استقبال من المطار</h3>
         <p>استقبال سلس في المطار بمركبات فاخرة وسائقين محترفين يضمنون الراحة منذ اللحظة الأولى.</p>
-      </article>
-      <article class="tile spot rv">
+      </a>
+      <a class="tile spot rv" href="https://wa.me/212709191563?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20BENtransport%20%D9%85%D8%B1%D8%A7%D9%83%D8%B4.%0A%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%88%D9%84%D8%A9%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%AC%D8%A8%D8%A7%D9%84%20%D8%A7%D9%84%D8%A3%D8%B7%D9%84%D8%B3%D8%8C%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85." target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
         <div class="art">
           <img class="art-plane" src="https://res.cloudinary.com/wdanrihl/image/upload/v1793046790/Mountain_image.png" alt="نقل لجولة في جبال الأطلس" loading="lazy">
           <img class="art-car" src="https://res.cloudinary.com/wdanrihl/image/upload/v1793046790/prada_image.png" alt="تويوتا برادو فاخرة مع سائق" loading="lazy">
@@ -1220,7 +1228,7 @@ html[lang="ar"] .h2,html[lang="ar"] .hero h1,html[lang="ar"] .feature h2{line-he
         <span class="idx">ii.</span>
         <h3>تجربة جبال الأطلس</h3>
         <p>استمتع برحلة خاصة عبر جبال الأطلس الساحرة، بطرق خلابة وإطلالات بانورامية وقرى أمازيغية أصيلة، في راحة تامة مع سائق محترف.</p>
-      </article>
+      </a>
     </div>
   </div>
 </section>
@@ -1397,8 +1405,12 @@ html[lang="ar"] .h2,html[lang="ar"] .hero h1,html[lang="ar"] .feature h2{line-he
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/212709191563?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20BENtransport%20%D9%85%D8%B1%D8%A7%D9%83%D8%B4.%0A%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%86%D9%82%D9%84%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85." target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
-  <svg><use href="#wa"/></svg>
+<a class="wa-float" href="https://wa.me/212709191563?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20BENtransport%20%D9%85%D8%B1%D8%A7%D9%83%D8%B4.%0A%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%86%D9%82%D9%84%D8%8C%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85." target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+  <span class="wa-float-ico"><svg><use href="#wa"/></svg></span>
+  <span class="wa-float-txt">
+    <small>حجز سهل عبر واتساب</small>
+    <b>احجز في دقيقة واحدة</b>
+  </span>
 </a>
 
 </div>
